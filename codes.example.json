@@ -1,0 +1,5 @@
+[
+  { "code": "tea2024",   "name": "张三", "expires": "2026-12-31" },
+  { "code": "friend-a",  "name": "李四", "expires": "2026-06-30" },
+  { "code": "friend-b",  "name": "王五" }
+]

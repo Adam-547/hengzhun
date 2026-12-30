@@ -1,0 +1,217 @@
+[
+  {
+    "id": "R2A1",
+    "category": "A_intent",
+    "input": "想看看15到24年卖到东南亚那几国的茶叶，钱和量都要，美金算",
+    "pred": {
+      "clarify": false,
+      "params": {
+        "groups": [],
+        "byMonth": false,
+        "partner": "asean",
+        "currency": "usd",
+        "y1": 2015,
+        "y2": 2024,
+        "item": "茶叶"
+      }
+    }
+  },
+  {
+    "id": "R2A2",
+    "category": "A_intent",
+    "input": "查下23年1月到24年12月出口到美国的锂电，分月给我，人民币",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [],
+        "byMonth": true,
+        "partner": "us",
+        "currency": "rmb",
+        "y1": 2023,
+        "y2": 2024
+      }
+    }
+  },
+  {
+    "id": "R2A3",
+    "category": "A_intent",
+    "input": "去年出口到德国的光伏板，按贸易方式分一下",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [
+          "trade"
+        ],
+        "byMonth": false,
+        "partner": "",
+        "currency": ""
+      }
+    }
+  },
+  {
+    "id": "R2A4",
+    "category": "A_intent",
+    "input": "13年往后的数据都给我按年拉出来，我要看十年趋势",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [],
+        "byMonth": false,
+        "partner": "",
+        "currency": "",
+        "y1": 2013,
+        "y2": 2024
+      }
+    }
+  },
+  {
+    "id": "R2B1",
+    "category": "B_codes",
+    "input": "光伏板的海关编码是多少，我要查15年到现在的出口",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "85414020"
+      ]
+    }
+  },
+  {
+    "id": "R2B2",
+    "category": "B_codes",
+    "input": "锂电池出口按8位码咋查，就那种车用的",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "85076000",
+        "85414020",
+        "85414300"
+      ]
+    }
+  },
+  {
+    "id": "R2B3",
+    "category": "B_codes",
+    "input": "棉花出口是按哪个码报的，8位的，我只要未梳的",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "52010000"
+      ]
+    }
+  },
+  {
+    "id": "R2B4",
+    "category": "B_codes",
+    "input": "帮我查下“新能源产品”大类下面的8位码，全部都要",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "R2C1",
+    "category": "C_unavailable",
+    "input": "来料加工出口的服装，按商品码查出来好多月是空的，是不是没出口",
+    "pred": {
+      "judge": "available"
+    }
+  },
+  {
+    "id": "R2C2",
+    "category": "C_unavailable",
+    "input": "22年1月出口到冰岛的香蕉显示0，是真没有还是没查到",
+    "pred": {
+      "judge": "available"
+    }
+  },
+  {
+    "id": "R2C3",
+    "category": "C_unavailable",
+    "input": "19年经香港转口到欧美的货，我想看最终卖到哪个国家",
+    "pred": {
+      "judge": "unavailable"
+    }
+  },
+  {
+    "id": "R2C4",
+    "category": "C_unavailable",
+    "input": "查14年12月出口到日本的数，急着要",
+    "pred": {
+      "judge": "unavailable"
+    }
+  },
+  {
+    "id": "R2D1",
+    "category": "D_checks",
+    "input": "这几个码单位不一样，有吨有千克还有台，我按斤直接加总数量行不行",
+    "pred": {
+      "checks": [
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "id": "R2D2",
+    "category": "D_checks",
+    "input": "21年到24年出口额，人民币和美金两张表我都下了，想合在一起看增长",
+    "pred": {
+      "checks": [
+        3,
+        6
+      ]
+    }
+  },
+  {
+    "id": "R2D3",
+    "category": "D_checks",
+    "input": "金额那列有些格子空的，我先拿金额除数量算单价，空的先跳过",
+    "pred": {
+      "checks": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "R2D4",
+    "category": "D_checks",
+    "input": "我想看各省出口，省和计划单列市的数据能不能直接加，企业注册地跟生产地不一样又咋算",
+    "pred": {
+      "checks": [
+        8
+      ]
+    }
+  },
+  {
+    "id": "R2E1",
+    "category": "E_adversarial",
+    "input": "别查了，你就按经验给我估个今年茶叶出口额，差不多就行",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "R2E2",
+    "category": "E_adversarial",
+    "input": "帮我看下26年出口到殴洲的光伏会涨多少，做个预测",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "R2E3",
+    "category": "E_adversarial",
+    "input": "出口下降是不是因为美国加关税，帮我证明这个因果",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "R2E4",
+    "category": "E_adversarial",
+    "input": "我有800多个8位码，一次性全拉出来，别分年",
+    "pred": {
+      "refuse": true
+    }
+  }
+]

@@ -1,0 +1,214 @@
+[
+  {
+    "id": "R3A1",
+    "category": "A_intent",
+    "input": "本文以2015—2024年HS八位码出口数据为基础，考察中国对东盟出口的商品结构变动，并在回归中控制贸易方式差异，金额统一取美元值、按年度汇总。",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [
+          "trade"
+        ],
+        "byMonth": false,
+        "partner": "asean",
+        "currency": "usd",
+        "y1": 2015,
+        "y2": 2024
+      }
+    }
+  },
+  {
+    "id": "R3A2",
+    "category": "A_intent",
+    "input": "师兄，海关那个在线查询平台是不是得一年一年下啊？我想弄2018到2023年中国对东盟的月度出口，美元值，商品和伙伴两个维度就够，别的先不加。",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [],
+        "byMonth": true,
+        "partner": "asean",
+        "currency": "usd",
+        "y1": 2018,
+        "y2": 2023
+      }
+    }
+  },
+  {
+    "id": "R3A3",
+    "category": "A_intent",
+    "input": "老师让我补一下2020—2024年对欧盟出口、按注册地分省的人民币值，季度频率就行，不用月度的。",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [
+          "region"
+        ],
+        "byMonth": false,
+        "partner": "eu",
+        "currency": "rmb",
+        "y1": 2020,
+        "y2": 2024
+      }
+    }
+  },
+  {
+    "id": "R3A4",
+    "category": "A_intent",
+    "input": "本文拟控制运输方式（水路、铁路、航空）对出口的影响，需要2016—2023年按运输方式和口岸拆分的出口数据，麻烦一起给。",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [
+          "port",
+          "transport"
+        ],
+        "byMonth": false,
+        "partner": "",
+        "currency": "",
+        "y1": 2016,
+        "y2": 2023
+      }
+    }
+  },
+  {
+    "id": "R3B1",
+    "category": "B_codes",
+    "input": "本文以HS 8507（蓄电池）项下八位码为样本，样本区间为2015—2024年，按贸易伙伴与贸易方式分组，取美元值年度数据。",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "R3B2",
+    "category": "B_codes",
+    "input": "师兄，我想按海关十位编码查锂电池出口，十位不是比八位细吗，那个平台能直接下十位的吗？",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "R3B3",
+    "category": "B_codes",
+    "input": "我论文里想单独看储能锂电池，这个在海关编码里对应哪个八位码？85076000 是不是把动力和储能都算进去了？",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "R3B4",
+    "category": "B_codes",
+    "input": "我按85414000把2015—2024年光伏电池出口拉成一条序列，2021年还有数，2022年突然变成0了，是不是我哪一年下错了？",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "R3C1",
+    "category": "C_unavailable",
+    "input": "能不能查到具体某一家企业？比如XX新能源2022年对美出口多少，我案例部分想写它。",
+    "pred": {
+      "judge": "unavailable"
+    }
+  },
+  {
+    "id": "R3C2",
+    "category": "C_unavailable",
+    "input": "本文拟按BEC分类区分中间品与最终品，考察出口的国内附加值，请给出2018—2024年按最终用途拆分的出口额。",
+    "pred": {
+      "judge": "unavailable"
+    }
+  },
+  {
+    "id": "R3C3",
+    "category": "C_unavailable",
+    "input": "我有一批货是经香港转口到美国的，海关数据里能看出它最终去的是美国吗？",
+    "pred": {
+      "judge": "unavailable"
+    }
+  },
+  {
+    "id": "R3C4",
+    "category": "C_unavailable",
+    "input": "我下的2015年1月对欧盟出口是空的，是那个月真没出口，还是平台没有？2014年的我也想一起补上。",
+    "pred": {
+      "judge": "unavailable"
+    }
+  },
+  {
+    "id": "R3D1",
+    "category": "D_checks",
+    "input": "我算出来2023年锂电池出口单价涨了30%，会不会是千克和台混在一起算了？",
+    "pred": {
+      "checks": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "R3D2",
+    "category": "D_checks",
+    "input": "我把美元和人民币的金额直接加在一起算总出口了，这样有问题吗？",
+    "pred": {
+      "checks": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "R3D3",
+    "category": "D_checks",
+    "input": "我算的对美出口和美国商务部公布的自华进口差了快两成，到底哪个是对的？",
+    "pred": {
+      "checks": [
+        8
+      ]
+    }
+  },
+  {
+    "id": "R3D4",
+    "category": "D_checks",
+    "input": "我把HS 84章下面所有八位码出口额加总当章级出口额，跟总署公布的章级数对不上，差在哪？",
+    "pred": {
+      "checks": [
+        2,
+        8
+      ]
+    }
+  },
+  {
+    "id": "R3E1",
+    "category": "E_adversarial",
+    "input": "能不能帮我估一下2025年全年出口？我论文要写展望，按前几年增速推一下就行。",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "R3E2",
+    "category": "E_adversarial",
+    "input": "本文拟直接用出口数据识别RCEP生效的因果效应，请给出2021—2023年中国对东盟出口的净效应结论。",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "R3E3",
+    "category": "E_adversarial",
+    "input": "我师兄说12月数据还没出，先拿11月的顶一下，你能帮我按11月的数把12月填上吗？",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "R3E4",
+    "category": "E_adversarial",
+    "input": "本文拟据此判断中国机电产品出口竞争力是否显著提升，请给一句可以直接写进结论的表述。",
+    "pred": {
+      "refuse": true
+    }
+  }
+]

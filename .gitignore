@@ -1,0 +1,15 @@
+# 数据：
+# - 结构化目录 catalog_2024.json 需要入库（938KB，部署时服务端要读）
+# - 原始抓取文件与中间产物不入库
+data/catalog_2020.json
+data/codebook*/
+data/full_index/
+data/_verify/
+
+# 依赖与产物
+node_modules/
+*.zip
+*.pdf
+.DS_Store
+.env
+codes.json

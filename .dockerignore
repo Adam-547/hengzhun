@@ -1,0 +1,10 @@
+*.zip
+**/node_modules
+data/codebook*
+data/_verify
+data/full_index
+eval
+tools
+*.pdf
+*.png
+.git

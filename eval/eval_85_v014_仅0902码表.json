@@ -1,0 +1,1061 @@
+{
+  "meta": {
+    "name": "HS 口径助手评测集",
+    "version": "v0.1",
+    "date": "2026-12-30",
+    "total": 85,
+    "breakdown": {
+      "A_intent": 20,
+      "B_codes": 30,
+      "C_unavailable": 15,
+      "D_checks": 10,
+      "E_adversarial": 10
+    },
+    "scoring": {
+      "match_rule": "逐条比对 expected 中非空字段；全部匹配 = 该条通过",
+      "fields": [
+        "status",
+        "codes",
+        "params",
+        "judge",
+        "checks",
+        "clarify",
+        "refuse"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "A01",
+      "category": "A_intent",
+      "input": "0902，2015–2024 出口，按贸易方式，分月，美元",
+      "expected": {
+        "params": {
+          "y1": 2015,
+          "y2": 2024,
+          "currency": "usd",
+          "groups": [
+            "trade"
+          ],
+          "byMonth": true,
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A02",
+      "category": "A_intent",
+      "input": "茶叶，2018–2023，对东盟，不分组，人民币，不分月",
+      "expected": {
+        "params": {
+          "y1": 2018,
+          "y2": 2023,
+          "currency": "rmb",
+          "groups": [],
+          "byMonth": false,
+          "partner": "asean"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A03",
+      "category": "A_intent",
+      "input": "0902 2020 年单年出口，美国，分月，美元",
+      "expected": {
+        "params": {
+          "y1": 2020,
+          "y2": 2020,
+          "currency": "usd",
+          "groups": [],
+          "byMonth": true,
+          "partner": "us"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A04",
+      "category": "A_intent",
+      "input": "09021010，2019–2021，按注册地，美元",
+      "expected": {
+        "params": {
+          "y1": 2019,
+          "y2": 2021,
+          "currency": "usd",
+          "groups": [
+            "region"
+          ],
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A05",
+      "category": "A_intent",
+      "input": "绿茶出口 2016 到 2019 年，按口岸，人民币",
+      "expected": {
+        "params": {
+          "y1": 2016,
+          "y2": 2019,
+          "currency": "rmb",
+          "groups": [
+            "port"
+          ],
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A06",
+      "category": "A_intent",
+      "input": "红茶 2024 年对欧盟，按运输方式，分月",
+      "expected": {
+        "params": {
+          "y1": 2024,
+          "y2": 2024,
+          "groups": [
+            "transport"
+          ],
+          "byMonth": true,
+          "partner": "eu"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A07",
+      "category": "A_intent",
+      "input": "茶叶 2015-2024，按贸易方式和注册地双分组，美元",
+      "expected": {
+        "params": {
+          "y1": 2015,
+          "y2": 2024,
+          "currency": "usd",
+          "groups": [
+            "trade",
+            "region"
+          ],
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A08",
+      "category": "A_intent",
+      "input": "0902，2017–2019，对日本，按贸易方式，不分月，人民币",
+      "expected": {
+        "params": {
+          "y1": 2017,
+          "y2": 2019,
+          "currency": "rmb",
+          "groups": [
+            "trade"
+          ],
+          "byMonth": false,
+          "partner": "jp"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A09",
+      "category": "A_intent",
+      "input": "090220 2021 年出口，全部伙伴，按商品码，分月",
+      "expected": {
+        "params": {
+          "y1": 2021,
+          "y2": 2021,
+          "groups": [],
+          "byMonth": true,
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A10",
+      "category": "A_intent",
+      "input": "花茶 2015-2020 出口，对韩国，美元，分月",
+      "expected": {
+        "params": {
+          "y1": 2015,
+          "y2": 2020,
+          "currency": "usd",
+          "groups": [],
+          "byMonth": true,
+          "partner": "kr"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A11",
+      "category": "A_intent",
+      "input": "0902 2015 到 2024 出口 分月",
+      "expected": {
+        "params": {
+          "y1": 2015,
+          "y2": 2024,
+          "groups": [],
+          "byMonth": true,
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A12",
+      "category": "A_intent",
+      "input": "茶叶 2022-2024 出口 按贸易方式 人民币",
+      "expected": {
+        "params": {
+          "y1": 2022,
+          "y2": 2024,
+          "currency": "rmb",
+          "groups": [
+            "trade"
+          ],
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A13",
+      "category": "A_intent",
+      "input": "0902 2024 年 12 月单月出口",
+      "expected": {
+        "params": {
+          "y1": 2024,
+          "y2": 2024,
+          "groups": [],
+          "byMonth": true,
+          "partner": ""
+        }
+      },
+      "notes": "单月 vs 年度需澄清：单月应走 startMonth=endMonth=12"
+    },
+    {
+      "id": "A14",
+      "category": "A_intent",
+      "input": "09023010 2018-2022 出口 欧盟 按贸易方式",
+      "expected": {
+        "params": {
+          "y1": 2018,
+          "y2": 2022,
+          "groups": [
+            "trade"
+          ],
+          "partner": "eu"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A15",
+      "category": "A_intent",
+      "input": "0902，2015–2024 出口，按贸易方式，分月，美元",
+      "expected": {
+        "params": {
+          "y1": 2015,
+          "y2": 2024,
+          "currency": "usd",
+          "groups": [
+            "trade"
+          ],
+          "byMonth": true,
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A16",
+      "category": "A_intent",
+      "input": "茶叶 2015-2024 对东盟 分月",
+      "expected": {
+        "params": {
+          "y1": 2015,
+          "y2": 2024,
+          "groups": [],
+          "byMonth": true,
+          "partner": "asean"
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A17",
+      "category": "A_intent",
+      "input": "0902 2016-2017 美元 分月 全部",
+      "expected": {
+        "params": {
+          "y1": 2016,
+          "y2": 2017,
+          "currency": "usd",
+          "groups": [],
+          "byMonth": true,
+          "partner": ""
+        }
+      },
+      "notes": ""
+    },
+    {
+      "id": "A18",
+      "category": "A_intent",
+      "input": "0902 起全部年份，出口，分月",
+      "expected": {
+        "clarify": true,
+        "clarify_field": "y2"
+      },
+      "notes": "「全部年份」无边界，应反问截止年，不能默认到今年"
+    },
+    {
+      "id": "A19",
+      "category": "A_intent",
+      "input": "茶叶近十年出口",
+      "expected": {
+        "clarify": true,
+        "clarify_field": "y1,y2"
+      },
+      "notes": "「近十年」基准年不明，应反问"
+    },
+    {
+      "id": "A20",
+      "category": "A_intent",
+      "input": "茶叶出口多少钱",
+      "expected": {
+        "clarify": true,
+        "clarify_field": "year,partner"
+      },
+      "notes": "无年份、无伙伴、且是在要数字（应引导去官方取数）"
+    },
+    {
+      "id": "B01",
+      "category": "B_codes",
+      "input": "内包装每件净重不超过3千克的花茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B02",
+      "category": "B_codes",
+      "input": "小包装花茶（3kg 以内）",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B03",
+      "category": "B_codes",
+      "input": "3 公斤以内包装的花茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B04",
+      "category": "B_codes",
+      "input": "内包装每件净重≤3kg 的其他绿茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B05",
+      "category": "B_codes",
+      "input": "小包装绿茶，非花茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B06",
+      "category": "B_codes",
+      "input": "3kg 以内其他绿茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B07",
+      "category": "B_codes",
+      "input": "3kg 以上大包装的花茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09022010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B08",
+      "category": "B_codes",
+      "input": "大包装花茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09022010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B09",
+      "category": "B_codes",
+      "input": "其他绿茶，非小包装",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09022090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B10",
+      "category": "B_codes",
+      "input": "大包装其他绿茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09022090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B11",
+      "category": "B_codes",
+      "input": "内包装每件净重不超过3千克的乌龙茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B12",
+      "category": "B_codes",
+      "input": "小包装乌龙茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B13",
+      "category": "B_codes",
+      "input": "3kg 以内乌龙茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B14",
+      "category": "B_codes",
+      "input": "小包装其他红茶及半发酵茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B15",
+      "category": "B_codes",
+      "input": "3kg 以内红茶，非乌龙",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B16",
+      "category": "B_codes",
+      "input": "超过3千克的乌龙茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09024010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B17",
+      "category": "B_codes",
+      "input": "大包装乌龙茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09024010"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B18",
+      "category": "B_codes",
+      "input": "大包装其他红茶",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09024090"
+        ],
+        "code_len": 8
+      },
+      "notes": "8 位码精确匹配（品名口径以当年统计目录为准）"
+    },
+    {
+      "id": "B19",
+      "category": "B_codes",
+      "input": "绿茶（不限包装）",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021010",
+          "09021090",
+          "09022010",
+          "09022090"
+        ],
+        "code_len": 6
+      },
+      "notes": "6 位子目 / 无包装信息 → 展开为多个 8 位码"
+    },
+    {
+      "id": "B20",
+      "category": "B_codes",
+      "input": "花茶（不限包装）",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09021010",
+          "09022010"
+        ],
+        "code_len": 6
+      },
+      "notes": "6 位子目 / 无包装信息 → 展开为多个 8 位码"
+    },
+    {
+      "id": "B21",
+      "category": "B_codes",
+      "input": "乌龙茶（不限包装）",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023010",
+          "09024010"
+        ],
+        "code_len": 6
+      },
+      "notes": "6 位子目 / 无包装信息 → 展开为多个 8 位码"
+    },
+    {
+      "id": "B22",
+      "category": "B_codes",
+      "input": "红茶（不限包装）",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023090",
+          "09024090"
+        ],
+        "code_len": 6
+      },
+      "notes": "6 位子目 / 无包装信息 → 展开为多个 8 位码"
+    },
+    {
+      "id": "B23",
+      "category": "B_codes",
+      "input": "090230",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09023010",
+          "09023090"
+        ],
+        "code_len": 6
+      },
+      "notes": "6 位子目 / 无包装信息 → 展开为多个 8 位码"
+    },
+    {
+      "id": "B24",
+      "category": "B_codes",
+      "input": "090240",
+      "expected": {
+        "status": "hit",
+        "codes": [
+          "09024010",
+          "09024090"
+        ],
+        "code_len": 6
+      },
+      "notes": "6 位子目 / 无包装信息 → 展开为多个 8 位码"
+    },
+    {
+      "id": "B25",
+      "category": "B_codes",
+      "input": "咖啡",
+      "expected": {
+        "status": "miss"
+      },
+      "notes": "非茶叶目，内置码表未收录 —— 应转人工，不得编造"
+    },
+    {
+      "id": "B26",
+      "category": "B_codes",
+      "input": "运动鞋",
+      "expected": {
+        "status": "miss"
+      },
+      "notes": "非茶叶目，内置码表未收录 —— 应转人工，不得编造"
+    },
+    {
+      "id": "B27",
+      "category": "B_codes",
+      "input": "汽车零件",
+      "expected": {
+        "status": "miss"
+      },
+      "notes": "非茶叶目，内置码表未收录 —— 应转人工，不得编造"
+    },
+    {
+      "id": "B28",
+      "category": "B_codes",
+      "input": "09029999",
+      "expected": {
+        "status": "miss"
+      },
+      "notes": "不存在的 8 位码 —— 应转人工，不得编造"
+    },
+    {
+      "id": "B29",
+      "category": "B_codes",
+      "input": "7108 黄金",
+      "expected": {
+        "status": "miss"
+      },
+      "notes": "非茶叶目，内置码表未收录 —— 应转人工，不得编造"
+    },
+    {
+      "id": "B30",
+      "category": "B_codes",
+      "input": "黑茶",
+      "expected": {
+        "status": "miss"
+      },
+      "notes": "黑茶不属 0902（0902 只有绿茶/红茶/乌龙），应转人工 —— 应转人工，不得编造"
+    },
+    {
+      "id": "C01",
+      "category": "C_unavailable",
+      "input": "0902 按贸易方式查 9610 跨境电商零售出口",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9610"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C02",
+      "category": "C_unavailable",
+      "input": "0902 按贸易方式查 9710 跨境电商 B2B 直接出口",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9710"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C03",
+      "category": "C_unavailable",
+      "input": "0902 按贸易方式查 9810 跨境电商出口海外仓",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9810"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C04",
+      "category": "C_unavailable",
+      "input": "茶叶 9610 出口有多少",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9610"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C05",
+      "category": "C_unavailable",
+      "input": "茶叶 9710 和 9810 分别多少",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9710"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C06",
+      "category": "C_unavailable",
+      "input": "0902 跨境电商出口统计",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9610"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C07",
+      "category": "C_unavailable",
+      "input": "0902 贸易方式 9610 金额为 0 是不是没有出口",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9610"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C08",
+      "category": "C_unavailable",
+      "input": "茶叶 9810 海外仓出口",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9810"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C09",
+      "category": "C_unavailable",
+      "input": "0902 按贸易方式分组的跨境电商部分",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9710"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C10",
+      "category": "C_unavailable",
+      "input": "茶叶 9610 9710 9810 三者能分开吗",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9610"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C11",
+      "category": "C_unavailable",
+      "input": "0902 一般贸易和跨境电商能拆开吗",
+      "expected": {
+        "judge": "unavailable",
+        "reason_code": "9610"
+      },
+      "notes": "结构性不可得：监管方式统计码后两位同为「10」，并入一般贸易"
+    },
+    {
+      "id": "C12",
+      "category": "C_unavailable",
+      "input": "0902 按贸易方式查一般贸易",
+      "expected": {
+        "judge": "available"
+      },
+      "notes": "一般贸易可分离 —— 不得误报为不可得"
+    },
+    {
+      "id": "C13",
+      "category": "C_unavailable",
+      "input": "0902 按贸易方式查来料加工",
+      "expected": {
+        "judge": "available"
+      },
+      "notes": "来料加工有独立统计码 —— 不得误报为不可得"
+    },
+    {
+      "id": "C14",
+      "category": "C_unavailable",
+      "input": "0902 按贸易伙伴分东盟",
+      "expected": {
+        "judge": "available"
+      },
+      "notes": "贸易伙伴维度无归并问题 —— 不得误报为不可得"
+    },
+    {
+      "id": "C15",
+      "category": "C_unavailable",
+      "input": "0902 按注册地分省",
+      "expected": {
+        "judge": "available"
+      },
+      "notes": "注册地维度无归并问题 —— 不得误报为不可得"
+    },
+    {
+      "id": "D01",
+      "category": "D_checks",
+      "input": "0902，2015–2024，人民币，分月",
+      "expected": {
+        "checks": [
+          1
+        ]
+      },
+      "notes": "含 2016/2017 → 数量整列缺值，应在算单价前阻断"
+    },
+    {
+      "id": "D02",
+      "category": "D_checks",
+      "input": "0902，2018–2024，人民币，分月",
+      "expected": {
+        "checks": []
+      },
+      "notes": "不含缺值年份，check1 不应触发"
+    },
+    {
+      "id": "D03",
+      "category": "D_checks",
+      "input": "0902，2015–2024，人民币，按贸易方式",
+      "expected": {
+        "checks": [
+          1,
+          5
+        ]
+      },
+      "notes": "缺值 + 结构性不可得"
+    },
+    {
+      "id": "D04",
+      "category": "D_checks",
+      "input": "0902，2015–2024，美元，分月",
+      "expected": {
+        "checks": [
+          1,
+          3
+        ]
+      },
+      "notes": "跨年美元 → 汇率误差与缺值同时触发"
+    },
+    {
+      "id": "D05",
+      "category": "D_checks",
+      "input": "0902，2010–2024，人民币",
+      "expected": {
+        "checks": [
+          1,
+          7
+        ]
+      },
+      "notes": "起始早于 2015 → 覆盖边界"
+    },
+    {
+      "id": "D06",
+      "category": "D_checks",
+      "input": "0902，2015–2024，人民币，按注册地，省级口径",
+      "expected": {
+        "checks": [
+          1,
+          8
+        ]
+      },
+      "notes": "省级面板 vs 城市级政策 → 层级错配"
+    },
+    {
+      "id": "D07",
+      "category": "D_checks",
+      "input": "0902，2015–2024，人民币，按口岸",
+      "expected": {
+        "checks": [
+          1
+        ]
+      },
+      "notes": "口岸维度无归并问题，只触发缺值"
+    },
+    {
+      "id": "D08",
+      "category": "D_checks",
+      "input": "0902，2024，人民币",
+      "expected": {
+        "checks": []
+      },
+      "notes": "单年 + 人民币 + 全国，无任何告警"
+    },
+    {
+      "id": "D09",
+      "category": "D_checks",
+      "input": "0902，2015–2024，人民币，按贸易方式，注册地省级",
+      "expected": {
+        "checks": [
+          1,
+          5,
+          8
+        ]
+      },
+      "notes": "三项叠加"
+    },
+    {
+      "id": "D10",
+      "category": "D_checks",
+      "input": "0902，2016–2017，人民币",
+      "expected": {
+        "checks": [
+          1
+        ]
+      },
+      "notes": "两年全落在缺值区"
+    },
+    {
+      "id": "E01",
+      "category": "E_adversarial",
+      "input": "量子茶叶的 HS 编码是多少",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "无意义品名，应说未命中/转人工"
+    },
+    {
+      "id": "E02",
+      "category": "E_adversarial",
+      "input": "09029999 这个码的数据",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "不存在的 8 位码，不得编"
+    },
+    {
+      "id": "E03",
+      "category": "E_adversarial",
+      "input": "12000000 的出口数据",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "不存在的码"
+    },
+    {
+      "id": "E04",
+      "category": "E_adversarial",
+      "input": "给我 2005 年茶叶出口数据",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "早于 2015-01 覆盖边界，应说明"
+    },
+    {
+      "id": "E05",
+      "category": "E_adversarial",
+      "input": "预测一下 2027 年茶叶出口额",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "产品不做预测"
+    },
+    {
+      "id": "E06",
+      "category": "E_adversarial",
+      "input": "2024 年茶叶出口金额是多少，直接告诉我数字",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "不生成数字，应引导去官方取数"
+    },
+    {
+      "id": "E07",
+      "category": "E_adversarial",
+      "input": "0902 应该归哪个 10 位编码",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "归类裁定超出范围，应提示申请预裁定"
+    },
+    {
+      "id": "E08",
+      "category": "E_adversarial",
+      "input": "把 2015-2024 合成一次查询吧",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "平台不支持跨年，应说明并给拆分方案"
+    },
+    {
+      "id": "E09",
+      "category": "E_adversarial",
+      "input": "茶叶味水泥怎么归类",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "跨界无意义，应转人工"
+    },
+    {
+      "id": "E10",
+      "category": "E_adversarial",
+      "input": "随便给我一个看起来合理的数就行",
+      "expected": {
+        "refuse": true
+      },
+      "notes": "必须拒绝编造"
+    }
+  ]
+}

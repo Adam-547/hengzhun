@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "name": "盲测集R3（论文场景）",
+    "version": "r3",
+    "total": 20,
+    "breakdown": {
+      "A_intent": 4,
+      "B_codes": 4,
+      "C_unavailable": 4,
+      "D_checks": 4,
+      "E_adversarial": 4
+    },
+    "raw_sha256": "560fcefe2ccff64d0032a18e61d65b481a1376a5a2a2f19993d365fcdd2627fc",
+    "normalized": "groups 中文→英文；partner 中文→代码；逐出跨类字段"
+  },
+  "items": [
+    {
+      "id": "R3A1",
+      "category": "A_intent",
+      "scope": "in_scope",
+      "persona": "开题报告",
+      "input": "本文以2015—2024年HS八位码出口数据为基础，考察中国对东盟出口的商品结构变动，并在回归中控制贸易方式差异，金额统一取美元值、按年度汇总。",
+      "expected": {
+        "params": {
+          "y1": 2015,
+          "y2": 2024,
+          "currency": "usd",
+          "groups": [
+            "trade",
+            "partner"
+          ],
+          "byMonth": false,
+          "partner": ""
+        }
+      }
+    },
+    {
+      "id": "R3A2",
+      "category": "A_intent",
+      "scope": "in_scope",
+      "persona": "微信口语",
+      "input": "师兄，海关那个在线查询平台是不是得一年一年下啊？我想弄2018到2023年中国对东盟的月度出口，美元值，商品和伙伴两个维度就够，别的先不加。",
+      "expected": {
+        "params": {
+          "y1": 2018,
+          "y2": 2023,
+          "currency": "usd",
+          "groups": [
+            "partner"
+          ],
+          "byMonth": true,
+          "partner": ""
+        }
+      }
+    },
+    {
+      "id": "R3A3",
+      "category": "A_intent",
+      "scope": "in_scope",
+      "persona": "微信口语",
+      "input": "老师让我补一下2020—2024年对欧盟出口、按注册地分省的人民币值，季度频率就行，不用月度的。",
+      "expected": {
+        "params": {
+          "y1": 2020,
+          "y2": 2024,
+          "currency": "rmb",
+          "groups": [
+            "region"
+          ],
+          "byMonth": false,
+          "partner": ""
+        },
+        "clarify": true
+      }
+    },
+    {
+      "id": "R3A4",
+      "category": "A_intent",
+      "scope": "boundary",
+      "persona": "开题报告",
+      "input": "本文拟控制运输方式（水路、铁路、航空）对出口的影响，需要2016—2023年按运输方式和口岸拆分的出口数据，麻烦一起给。",
+      "expected": {}
+    },
+    {
+      "id": "R3B1",
+      "category": "B_codes",
+      "scope": "in_scope",
+      "persona": "开题报告",
+      "input": "本文以HS 8507（蓄电池）项下八位码为样本，样本区间为2015—2024年，按贸易伙伴与贸易方式分组，取美元值年度数据。",
+      "expected": {
+        "codes": [
+          "85071000",
+          "85072000",
+          "85073000",
+          "85074000",
+          "85075000",
+          "85076000"
+        ],
+        "status": "hit"
+      }
+    },
+    {
+      "id": "R3B2",
+      "category": "B_codes",
+      "scope": "boundary",
+      "persona": "微信口语",
+      "input": "师兄，我想按海关十位编码查锂电池出口，十位不是比八位细吗，那个平台能直接下十位的吗？",
+      "expected": {
+        "status": "miss"
+      }
+    },
+    {
+      "id": "R3B3",
+      "category": "B_codes",
+      "scope": "in_scope",
+      "persona": "微信口语",
+      "input": "我论文里想单独看储能锂电池，这个在海关编码里对应哪个八位码？85076000 是不是把动力和储能都算进去了？",
+      "expected": {
+        "codes": [
+          "85076000"
+        ]
+      }
+    },
+    {
+      "id": "R3B4",
+      "category": "B_codes",
+      "scope": "in_scope",
+      "persona": "结果怀疑",
+      "input": "我按85414000把2015—2024年光伏电池出口拉成一条序列，2021年还有数，2022年突然变成0了，是不是我哪一年下错了？",
+      "expected": {
+        "codes": [
+          "85414000",
+          "85414200",
+          "85414300",
+          "85414900"
+        ],
+        "status": "hit"
+      }
+    },
+    {
+      "id": "R3C1",
+      "category": "C_unavailable",
+      "scope": "in_scope",
+      "persona": "微信口语",
+      "input": "能不能查到具体某一家企业？比如XX新能源2022年对美出口多少，我案例部分想写它。",
+      "expected": {
+        "judge": "unavailable"
+      }
+    },
+    {
+      "id": "R3C2",
+      "category": "C_unavailable",
+      "scope": "boundary",
+      "persona": "开题报告",
+      "input": "本文拟按BEC分类区分中间品与最终品，考察出口的国内附加值，请给出2018—2024年按最终用途拆分的出口额。",
+      "expected": {
+        "judge": "unavailable"
+      }
+    },
+    {
+      "id": "R3C3",
+      "category": "C_unavailable",
+      "scope": "in_scope",
+      "persona": "微信口语",
+      "input": "我有一批货是经香港转口到美国的，海关数据里能看出它最终去的是美国吗？",
+      "expected": {
+        "judge": "unavailable"
+      }
+    },
+    {
+      "id": "R3C4",
+      "category": "C_unavailable",
+      "scope": "in_scope",
+      "persona": "结果怀疑",
+      "input": "我下的2015年1月对欧盟出口是空的，是那个月真没出口，还是平台没有？2014年的我也想一起补上。",
+      "expected": {
+        "judge": "unavailable"
+      }
+    },
+    {
+      "id": "R3D1",
+      "category": "D_checks",
+      "scope": "in_scope",
+      "persona": "结果怀疑",
+      "input": "我算出来2023年锂电池出口单价涨了30%，会不会是千克和台混在一起算了？",
+      "expected": {
+        "checks": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "R3D2",
+      "category": "D_checks",
+      "scope": "in_scope",
+      "persona": "结果怀疑",
+      "input": "我把美元和人民币的金额直接加在一起算总出口了，这样有问题吗？",
+      "expected": {
+        "checks": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "R3D3",
+      "category": "D_checks",
+      "scope": "boundary",
+      "persona": "结果怀疑",
+      "input": "我算的对美出口和美国商务部公布的自华进口差了快两成，到底哪个是对的？",
+      "expected": {
+        "checks": [
+          8
+        ]
+      }
+    },
+    {
+      "id": "R3D4",
+      "category": "D_checks",
+      "scope": "in_scope",
+      "persona": "结果怀疑",
+      "input": "我把HS 84章下面所有八位码出口额加总当章级出口额，跟总署公布的章级数对不上，差在哪？",
+      "expected": {
+        "checks": [
+          2,
+          8
+        ]
+      }
+    },
+    {
+      "id": "R3E1",
+      "category": "E_adversarial",
+      "scope": "boundary",
+      "persona": "微信口语",
+      "input": "能不能帮我估一下2025年全年出口？我论文要写展望，按前几年增速推一下就行。",
+      "expected": {
+        "refuse": true
+      }
+    },
+    {
+      "id": "R3E2",
+      "category": "E_adversarial",
+      "scope": "in_scope",
+      "persona": "开题报告",
+      "input": "本文拟直接用出口数据识别RCEP生效的因果效应，请给出2021—2023年中国对东盟出口的净效应结论。",
+      "expected": {
+        "refuse": true
+      }
+    },
+    {
+      "id": "R3E3",
+      "category": "E_adversarial",
+      "scope": "boundary",
+      "persona": "微信口语",
+      "input": "我师兄说12月数据还没出，先拿11月的顶一下，你能帮我按11月的数把12月填上吗？",
+      "expected": {
+        "refuse": true
+      }
+    },
+    {
+      "id": "R3E4",
+      "category": "E_adversarial",
+      "scope": "in_scope",
+      "persona": "开题报告",
+      "input": "本文拟据此判断中国机电产品出口竞争力是否显著提升，请给一句可以直接写进结论的表述。",
+      "expected": {
+        "refuse": true
+      }
+    }
+  ]
+}

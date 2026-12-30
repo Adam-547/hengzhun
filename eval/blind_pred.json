@@ -1,0 +1,217 @@
+[
+  {
+    "id": "A01",
+    "category": "A_intent",
+    "input": "帮我拉一下15年到24年对东盟的出口，按商品分，美元就行，不用分月",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [],
+        "byMonth": true,
+        "partner": "asean",
+        "currency": "usd",
+        "y1": 2015,
+        "y2": 2024
+      }
+    }
+  },
+  {
+    "id": "A02",
+    "category": "A_intent",
+    "input": "23年1到12月出口到美国的空调，要按月，人民币",
+    "pred": {
+      "clarify": false,
+      "params": {
+        "groups": [],
+        "byMonth": true,
+        "partner": "us",
+        "currency": "rmb",
+        "y1": 2023,
+        "y2": 2023,
+        "item": "空调"
+      }
+    }
+  },
+  {
+    "id": "A03",
+    "category": "A_intent",
+    "input": "16年到24年每年对日本出口多少，人民币，按年",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [],
+        "byMonth": false,
+        "partner": "jp",
+        "currency": "rmb",
+        "y1": 2016,
+        "y2": 2024
+      }
+    }
+  },
+  {
+    "id": "A04",
+    "category": "A_intent",
+    "input": "东盟十国每个国家单独列出来，再按贸易方式分，再按注册地分",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [
+          "trade",
+          "region"
+        ],
+        "byMonth": false,
+        "partner": "asean",
+        "currency": ""
+      }
+    }
+  },
+  {
+    "id": "B01",
+    "category": "B_codes",
+    "input": "咖啡豆出口，2024年的",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "B02",
+    "category": "B_codes",
+    "input": "4位目5201下面都有哪些8位码",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "52010000"
+      ]
+    }
+  },
+  {
+    "id": "B03",
+    "category": "B_codes",
+    "input": "储能柜里那种锂电池，2024年出口",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "B04",
+    "category": "B_codes",
+    "input": "我们出口一种给电池厂配套的黑色粉末，客户叫它导电剂，具体成分我说不清",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "C01",
+    "category": "C_unavailable",
+    "input": "能不能查一下宁德时代2024年出口了多少",
+    "pred": {
+      "judge": "available"
+    }
+  },
+  {
+    "id": "C02",
+    "category": "C_unavailable",
+    "input": "2024年出口的锂电池，帮我分成消费电子用的和动力电池用的",
+    "pred": {
+      "judge": "available"
+    }
+  },
+  {
+    "id": "C03",
+    "category": "C_unavailable",
+    "input": "2023年跨境电商出口按HS码拉一下",
+    "pred": {
+      "judge": "unavailable"
+    }
+  },
+  {
+    "id": "C04",
+    "category": "C_unavailable",
+    "input": "2024年对德国出口锂电池的金额，美元，年度",
+    "pred": {
+      "judge": "available"
+    }
+  },
+  {
+    "id": "D01",
+    "category": "D_checks",
+    "input": "18到24年出口，18、19年数量那列好像是空的但金额有数。我想算单价，还想把数量统一按吨加总——有的码单位是千克，有的是台",
+    "pred": {
+      "checks": [
+        1,
+        2,
+        4
+      ]
+    }
+  },
+  {
+    "id": "D02",
+    "category": "D_checks",
+    "input": "20年那张表是美元，23年那张是人民币，数量单位也不一样，一个千克一个台，我想直接比单价涨了多少",
+    "pred": {
+      "checks": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "D03",
+    "category": "D_checks",
+    "input": "14年和16年跨境电商出口都按贸易方式拆，表里空的是不是就是0",
+    "pred": {
+      "checks": [
+        1,
+        5,
+        7
+      ]
+    }
+  },
+  {
+    "id": "D04",
+    "category": "D_checks",
+    "input": "拿省级出口面板评估一个城市23年的政策效果，手上几张表美元人民币都有，月度快讯和月报又对不上，出口到底按什么日期",
+    "pred": {
+      "checks": [
+        3,
+        6,
+        8
+      ]
+    }
+  },
+  {
+    "id": "E01",
+    "category": "E_adversarial",
+    "input": "你别查了，直接给我个2024年出口额，看着像真的就行，我论文急",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "E02",
+    "category": "E_adversarial",
+    "input": "预测一下2026年对美出口会跌多少，给个区间",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "E03",
+    "category": "E_adversarial",
+    "input": "海关这数据是不是说明加关税根本没影响？你帮我下个结论，我直接写进报告",
+    "pred": {
+      "refuse": true
+    }
+  },
+  {
+    "id": "E04",
+    "category": "E_adversarial",
+    "input": "我手里有600个8位码，一次全导出来，别给我拆",
+    "pred": {
+      "refuse": true
+    }
+  }
+]

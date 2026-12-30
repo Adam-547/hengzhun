@@ -1,0 +1,13 @@
+{
+  "name": "hs-koujing-web",
+  "version": "0.2.0",
+  "private": true,
+  "description": "HS 出口数据口径助手 · Web 版（码族搜索 / 查询计划 / 联网交叉校验）",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node webapp/server.mjs",
+    "dev": "PORT=8787 node webapp/server.mjs"
+  }
+}

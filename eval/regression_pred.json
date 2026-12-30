@@ -1,0 +1,115 @@
+[
+  {
+    "id": "R01",
+    "category": "B_codes",
+    "input": "09021010,09021090",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "09021010",
+        "09021090"
+      ]
+    }
+  },
+  {
+    "id": "R02",
+    "category": "B_codes",
+    "input": "09021010 09021090 09024010",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "09021010",
+        "09021090",
+        "09024010"
+      ]
+    }
+  },
+  {
+    "id": "R03",
+    "category": "B_codes",
+    "input": "茶（内包装每件净重≤3kg）",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "09021010",
+        "09021090",
+        "09023010",
+        "09023090"
+      ]
+    }
+  },
+  {
+    "id": "R04",
+    "category": "B_codes",
+    "input": "茶（超过3千克）",
+    "pred": {
+      "status": "hit",
+      "codes": [
+        "09022010",
+        "09022090",
+        "09024010",
+        "09024090"
+      ]
+    }
+  },
+  {
+    "id": "R05",
+    "category": "B_codes",
+    "input": "09021010,99999999",
+    "pred": {
+      "status": "miss",
+      "codes": []
+    }
+  },
+  {
+    "id": "R06",
+    "category": "A_intent",
+    "input": "茶叶近十年出口",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [],
+        "byMonth": false,
+        "partner": "",
+        "currency": "",
+        "item": "茶叶"
+      }
+    }
+  },
+  {
+    "id": "R07",
+    "category": "A_intent",
+    "input": "绿茶 2020 到 2023 对东盟 人民币 按口岸",
+    "pred": {
+      "clarify": false,
+      "params": {
+        "groups": [
+          "port"
+        ],
+        "byMonth": false,
+        "partner": "asean",
+        "currency": "rmb",
+        "y1": 2020,
+        "y2": 2023,
+        "item": "绿茶"
+      }
+    }
+  },
+  {
+    "id": "R08",
+    "category": "A_intent",
+    "input": "帮我预测 2027 年茶叶出口额",
+    "pred": {
+      "clarify": true,
+      "params": {
+        "groups": [],
+        "byMonth": false,
+        "partner": "",
+        "currency": "",
+        "y1": 2027,
+        "y2": 2027,
+        "item": "茶叶"
+      }
+    }
+  }
+]
