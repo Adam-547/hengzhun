@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-31 00:27:52",
+  "years": [
+    2024
+  ],
+  "files": {
+    "2024": "codebook_2024.json"
+  },
+  "total_codes": 8957,
+  "sources": {
+    "2024": {
+      "catalog_year": 2024,
+      "url": "https://www.gov.cn/zhengce/zhengceku/202312/P020231231450139972953.pdf",
+      "tier": "官方公告附表"
+    }
+  }
+}

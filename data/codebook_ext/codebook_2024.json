@@ -1,0 +1,80 @@
+{
+  "year": 2024,
+  "source": {
+    "catalog_year": 2024,
+    "url": "https://www.aatradedata.com/hscode/0901",
+    "urls": [
+      "https://www.aatradedata.com/hscode/0901",
+      "https://www.aatradedata.com/hscode/5201",
+      "https://www.aatradedata.com/hscode/8507"
+    ],
+    "tier": "待核对",
+    "recorded_at": "2026-12-31 04:54:23"
+  },
+  "source_files": [
+    "codebook_ext_2024.csv"
+  ],
+  "imported_at": "2026-12-31 04:54:23",
+  "alias": [
+    "原棉",
+    "咖啡",
+    "咖啡豆",
+    "棉花",
+    "熟咖啡豆",
+    "生咖啡豆",
+    "蓄电池",
+    "锂电",
+    "锂电池"
+  ],
+  "count": 4,
+  "sha256": "a63b0d7e9aacf92b",
+  "codes": [
+    {
+      "code": "09011100",
+      "name": "咖啡，未焙炒，未浸除咖啡碱",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": "",
+      "alias": [
+        "咖啡豆",
+        "咖啡",
+        "生咖啡豆"
+      ]
+    },
+    {
+      "code": "09012100",
+      "name": "咖啡，已焙炒，未浸除咖啡碱",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": "",
+      "alias": [
+        "咖啡豆",
+        "咖啡",
+        "熟咖啡豆"
+      ]
+    },
+    {
+      "code": "52010000",
+      "name": "棉花，未梳",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": "",
+      "alias": [
+        "棉花",
+        "原棉"
+      ]
+    },
+    {
+      "code": "85076000",
+      "name": "锂离子蓄电池",
+      "unit": "个",
+      "qty": "第一数量",
+      "note": "",
+      "alias": [
+        "锂电池",
+        "锂电",
+        "蓄电池"
+      ]
+    }
+  ]
+}

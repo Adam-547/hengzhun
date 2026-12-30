@@ -1,0 +1,76 @@
+{
+  "year": 2023,
+  "source": {
+    "catalog_year": 2023,
+    "url": "https://www.aatradedata.com/hscode/0902",
+    "urls": [
+      "https://www.aatradedata.com/hscode/0902"
+    ],
+    "tier": "待核对",
+    "recorded_at": "2026-12-30 23:55:56"
+  },
+  "source_files": [
+    "codebook_2023.csv"
+  ],
+  "imported_at": "2026-12-30 23:55:56",
+  "count": 8,
+  "sha256": "4b3b135947da085b",
+  "codes": [
+    {
+      "code": "09021010",
+      "name": "花茶（内包装每件净重≤3kg）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    },
+    {
+      "code": "09021090",
+      "name": "其他绿茶（内包装每件净重≤3kg）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    },
+    {
+      "code": "09022010",
+      "name": "花茶（其他）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    },
+    {
+      "code": "09022090",
+      "name": "其他绿茶（其他）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    },
+    {
+      "code": "09023010",
+      "name": "乌龙茶（内包装每件净重≤3kg）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    },
+    {
+      "code": "09023090",
+      "name": "其他红茶及半发酵茶（内包装每件净重≤3kg）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    },
+    {
+      "code": "09024010",
+      "name": "乌龙茶（其他）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    },
+    {
+      "code": "09024090",
+      "name": "其他红茶及半发酵茶（其他）",
+      "unit": "千克",
+      "qty": "第一数量",
+      "note": ""
+    }
+  ]
+}

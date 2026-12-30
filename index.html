@@ -1,16 +1,76 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>衡准 HENGZHUN · HS 出口数据口径助手</title>
-<meta http-equiv="refresh" content="0; url=HS%E5%87%BA%E5%8F%A3%E6%95%B0%E6%8D%AE%E5%8F%A3%E5%BE%84%E5%8A%A9%E6%89%8B_MVP%E5%8E%9F%E5%9E%8B_v0.1.html">
-<style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0f14;color:#e8eef6;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}a{color:#6cb6ff}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衡准 HENGZHUN · 海关取数口径工作台</title>
+<style>
+  :root{
+    --bg:#0b1020; --ink:#e8eefc; --sub:#93a1bb; --line:rgba(255,255,255,.10);
+    --blue:#5aa9ff; --teal:#2be6a8; --violet:#a855f7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--ink);
+    font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 520px at 10% -10%, rgba(90,169,255,.22), transparent 60%),
+      radial-gradient(760px 460px at 92% 4%, rgba(120,255,214,.13), transparent 55%),
+      radial-gradient(720px 520px at 55% 112%, rgba(160,120,255,.16), transparent 60%),
+      linear-gradient(#0a0f1e,#0b1020 42%,#080c18);
+    background-attachment:fixed;
+    display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  .wrap{width:100%;max-width:980px}
+  .brand{font-size:11px;letter-spacing:.28em;color:rgba(255,255,255,.55);font-weight:600;margin-bottom:10px}
+  h1{font-size:40px;margin:0 0 8px;letter-spacing:-.5px}
+  h1 span{font-size:20px;letter-spacing:.16em;color:var(--sub);font-weight:600;margin-left:10px}
+  .lead{color:var(--sub);font-size:14px;max-width:620px;margin:0 0 28px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  a.card{display:block;text-decoration:none;color:inherit;position:relative;overflow:hidden;
+    border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;
+    background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+    backdrop-filter:blur(18px) saturate(140%);transition:transform .18s,border-color .18s,box-shadow .18s}
+  a.card:hover{transform:translateY(-3px);border-color:rgba(90,169,255,.45);
+    box-shadow:0 26px 60px -34px rgba(90,169,255,.65)}
+  .card .glyph{position:absolute;right:10px;bottom:-26px;font-size:142px;font-weight:800;line-height:1;
+    color:rgba(255,255,255,.055);pointer-events:none}
+  .card .name{font-size:20px;font-weight:800;margin-bottom:2px}
+  .card .en{font-size:11px;letter-spacing:.2em;color:var(--sub);margin-bottom:10px}
+  .card .desc{font-size:13px;color:var(--sub);min-height:44px}
+  .card .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;
+    color:var(--blue);font-weight:700}
+  .card .go::after{content:"→";transition:transform .18s}
+  a.card:hover .go::after{transform:translateX(4px)}
+  .foot{margin-top:26px;font-size:12px;color:var(--sub);line-height:1.8}
+  .foot b{color:var(--ink)}
+</style>
 </head>
 <body>
-  <p>正在打开 <strong>衡准 HENGZHUN</strong>… 如果没有自动跳转，请点
-  <a href="HS出口数据口径助手_MVP原型_v0.1.html">立目（HS 编码口径助手）</a> ·
-  <a href="HS口径助手_分析工作台_v0.3.html">观澜（分析工作台）</a></p>
-  <script>location.replace("HS出口数据口径助手_MVP原型_v0.1.html");</script>
+<div class="wrap">
+  <div class="brand">HENGZHUN · 口径台</div>
+  <h1>衡准<span>海关取数口径工作台</span></h1>
+  <p class="lead">先定编码与清单，再看数据与趋势。两个入口都不需要联网，打开即用。</p>
+
+  <div class="cards">
+    <a class="card" href="limu.html">
+      <div class="glyph">立</div>
+      <div class="name">立目</div>
+      <div class="en">LI MU · 取数前</div>
+      <div class="desc">定商品编码、拆年度取数清单、逐项检查口径。8,957 个 8 位码内置。</div>
+      <div class="go">进入</div>
+    </a>
+    <a class="card" href="guanlan.html">
+      <div class="glyph">澜</div>
+      <div class="name">观澜</div>
+      <div class="en">GUAN LAN · 取数后</div>
+      <div class="desc">导入海关导出的 CSV，自动出图、算指标、挑出有问题的年份，并给出结论草稿。</div>
+      <div class="go">进入</div>
+    </a>
+  </div>
+
+  <div class="foot">
+    <b>两个页面均为单文件、离线可用</b>，数据不上传。<br>
+    第三个工作台「问源」（多源查询与对账）需要服务端，不在本静态包内。
+  </div>
+</div>
 </body>
 </html>

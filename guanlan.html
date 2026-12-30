@@ -1776,20 +1776,19 @@ function useDemo() { load(demoCSV(), true); }
   } catch (e) {}
 })();
 
-/* 导航按打开方式自适应：file:// 用相对文件，http 用服务端路由 */
+/* 静态版导航：同目录相对链接 */
 (function () {
-  // 在 Node 里被 require/eval 时没有 location，直接跳过，不影响引擎逻辑
-  if (typeof document === "undefined" || typeof location === "undefined") return;
-  var http = location.protocol === "http:" || location.protocol === "https:";
-  var map = {
-    navProto: http ? "/prototype" : "HS出口数据口径助手_MVP原型_v0.1.html",
-    navWork:  http ? "/workbench" : "HS口径助手_分析工作台_v0.3.html",
-    navWeb:   http ? "/" : "http://127.0.0.1:8787"
-  };
-  Object.keys(map).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.href = map[id];
-  });
+  if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+  function boot() {
+    var p = document.getElementById("navProto");
+    var w = document.getElementById("navWork");
+    var h = document.getElementById("navWeb");
+    if (p) p.href = "limu.html";
+    if (w) w.href = "guanlan.html";
+    if (h) { h.href = "index.html"; h.textContent = "返回入口"; h.removeAttribute("target"); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
 
 
