@@ -14,9 +14,9 @@ services:
         value: 0.0.0.0
       - key: TRUST_PROXY
         value: "1"
-      # 演示用邀请码：务必改成你自己的
+      # 邀请码不写进公开仓库：创建 Blueprint 时在 Render 后台填写
       - key: ACCESS_CODES
-        value: demo2026
+        sync: false
       - key: RL_API_PER_MIN
         value: "120"
       - key: RL_XCHECK_PER_MIN
